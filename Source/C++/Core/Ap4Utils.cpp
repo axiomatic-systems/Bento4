@@ -386,7 +386,7 @@ AP4_ParseIntegerU(const char* str)
 #define AP4_WORD_BITS  32
 #define AP4_WORD_BYTES 4
 
-#define AP4_BIT_MASK(_n) ((1<<(_n))-1)
+#define AP4_BIT_MASK(_n) ((_n) >= 32 ? 0xFFFFFFFFU : ((1U << (_n)) - 1U))
 
 #if AP4_WORD_BITS != 32
 #error unsupported word size /* 64 and other word size not yet implemented */
