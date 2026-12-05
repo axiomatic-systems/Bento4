@@ -80,6 +80,10 @@ AP4_SgpdAtom::AP4_SgpdAtom(AP4_UI32         size,
     if (size < AP4_FULL_ATOM_HEADER_SIZE) return;
     AP4_Size bytes_available = size-AP4_FULL_ATOM_HEADER_SIZE;
 
+    // bytes_available is an unsigned counter of what's left in this atom;
+    // guard every read-and-decrement so a truncated sgpd cannot wrap it to
+    // 0xFFFFFFFC and let the entry loop below hand a giant length to
+    // SetDataSize (issue #1042).
     if (bytes_available < 4) return;
     stream.ReadUI32(m_GroupingType);
     bytes_available -= 4;
