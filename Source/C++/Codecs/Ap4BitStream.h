@@ -103,7 +103,7 @@ private:
 /*----------------------------------------------------------------------
 |   macros
 +---------------------------------------------------------------------*/
-#define AP4_BIT_MASK(_n) ((1<<(_n))-1)
+#define AP4_BIT_MASK(_n) ((_n) >= 32 ? 0xFFFFFFFFU : ((1U << (_n)) - 1U))
 
 #define AP4_BITSTREAM_POINTER_VAL(offset) \
     ((offset)&(AP4_BITSTREAM_BUFFER_SIZE-1))
