@@ -2505,7 +2505,8 @@ AP4_CencDecryptingProcessor::CreateFragmentHandler(AP4_TrakAtom*      trak,
             AP4_CencTrackDecrypter* track_decrypter = 
                 AP4_DYNAMIC_CAST(AP4_CencTrackDecrypter, m_TrackHandlers[i]);
             if (track_decrypter) {
-                unsigned int index = trex->GetDefaultSampleDescriptionIndex();
+                // trex is optional (absent when there is no mvex): default to the first sample description
+                unsigned int index = trex ? trex->GetDefaultSampleDescriptionIndex() : 1;
                 unsigned int tfhd_flags = tfhd->GetFlags();
                 if (tfhd_flags & AP4_TFHD_FLAG_SAMPLE_DESCRIPTION_INDEX_PRESENT) {
                     index = tfhd->GetSampleDescriptionIndex();
