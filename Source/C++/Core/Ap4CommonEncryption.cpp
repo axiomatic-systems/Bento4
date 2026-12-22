@@ -1482,6 +1482,9 @@ AP4_CencEncryptingProcessor::CreateTrackHandler(AP4_TrakAtom* trak)
         return NULL;
     }
     
+    // a track with no sample entries has nothing to map (entries[0] would be out of bounds)
+    if (entries.ItemCount() == 0) return NULL;
+
     AP4_UI32 format = entries[0]->GetType(); // only look at the type of the first entry
     AP4_UI32 enc_format = 0;
     switch (format) {
