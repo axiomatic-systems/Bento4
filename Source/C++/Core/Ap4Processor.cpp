@@ -296,6 +296,8 @@ AP4_Processor::ProcessFragments(AP4_MoovAtom*              moov,
             for (unsigned int j=0; j<sample_tables[i]->GetSampleCount(); j++, trun_sample_index++) {
                 // advance the trun index if necessary
                 if (trun_sample_index >= trun->GetEntries().ItemCount()) {
+                    // more samples than the trun entries describe: the file is malformed
+                    if (trun_index + 1 >= truns.ItemCount()) return AP4_ERROR_INVALID_FORMAT;
                     trun = truns[++trun_index];
                     trun->SetDataOffset((AP4_SI32)((mdat_out_start+mdat_size)-base_data_offset));
                     trun_sample_index = 0;
