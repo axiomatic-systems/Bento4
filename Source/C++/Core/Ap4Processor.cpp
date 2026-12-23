@@ -178,7 +178,8 @@ AP4_Processor::ProcessFragments(AP4_MoovAtom*              moov,
         for (;AP4_Atom* child = moof->GetChild(AP4_ATOM_TYPE_TRAF, handlers.ItemCount());) {
             AP4_ContainerAtom* traf = AP4_DYNAMIC_CAST(AP4_ContainerAtom, child);
             AP4_TfhdAtom* tfhd = AP4_DYNAMIC_CAST(AP4_TfhdAtom, traf->GetChild(AP4_ATOM_TYPE_TFHD));
-            
+            if (tfhd == NULL) return AP4_ERROR_INVALID_FORMAT; // a traf must carry a tfhd
+
             // find the 'trak' for this track
             AP4_TrakAtom* trak = NULL;
             for (AP4_List<AP4_Atom>::Item* child_item = moov->GetChildren().FirstItem();
