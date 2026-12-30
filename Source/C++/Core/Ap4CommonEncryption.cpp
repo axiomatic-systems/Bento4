@@ -1952,8 +1952,11 @@ AP4_CencSingleSampleDecrypter::DecryptSampleData(AP4_DataBuffer& data_in,
             AP4_UI16 cleartext_size = bytes_of_cleartext_data[i];
             AP4_UI32 encrypted_size = bytes_of_encrypted_data[i];
 
-            // check bounds
-            if ((unsigned int)(in_end-in) < cleartext_size+encrypted_size) {
+            // check bounds (compare separately: cleartext_size+encrypted_size
+            // can wrap around in 32 bits, e.g. 1 + 0xFFFFFFFF == 0)
+            unsigned int remaining = (unsigned int)(in_end-in);
+            if (cleartext_size > remaining ||
+                encrypted_size > remaining-cleartext_size) {
                 return AP4_ERROR_INVALID_FORMAT;
             }
 
